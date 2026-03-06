@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Bank Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#1e1e1e;
+color:white;
+text-align:center;
+}
+
+.container{
+width:70%;
+margin:auto;
+}
+
+.chatbox{
+background:#2b2b2b;
+height:350px;
+overflow-y:auto;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.message{
+margin:8px;
+}
+
+.bot{
+color:#00ffcc;
+}
+
+.user{
+color:#00aaff;
+}
+
+input{
+padding:10px;
+width:60%;
+border-radius:5px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#007acc;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#005f99;
+}
+
+.bank-actions{
+margin-top:20px;
+}
+
+.amount-input{
+width:120px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏦 Bank Chatbot</h2>
+
+<h3>Balance : ₹{{balance}}</h3>
+
+<div class="chatbox">
+
+{% for sender,message in chat_history %}
+
+<div class="message">
+
+<b class="{{sender|lower}}">{{sender}}</b> : {{message}}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- CHAT INPUT -->
+
+<form method="POST">
+
+<input type="text" name="message" placeholder="Ask banking question">
+
+<button type="submit">Send</button>
+
+</form>
+
+
+<div class="bank-actions">
+
+<h3>Bank Actions</h3>
+
+<!-- CHECK BALANCE -->
+
+<a href="/balance">
+<button>Check Balance</button>
+</a>
+
+<br><br>
+
+<!-- DEPOSIT -->
+
+<form action="/deposit" method="POST">
+
+<input class="amount-input" type="number" name="amount" placeholder="Amount" required>
+
+<button type="submit">Deposit</button>
+
+</form>
+
+<br>
+
+<!-- WITHDRAW -->
+
+<form action="/withdraw" method="POST">
+
+<input class="amount-input" type="number" name="amount" placeholder="Amount" required>
+
+<button type="submit">Withdraw</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
